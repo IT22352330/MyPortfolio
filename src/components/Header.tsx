@@ -33,10 +33,10 @@ export default function Header() {
                w-[50%] md:w-auto z-50
                border border-white/20 rounded-xl md:rounded-full
                py-3 px-6 transform transition-all duration-700 ease-in-out
-               backdrop-blur-lg bg-white/10
+               backdrop-blur-md bg-white/10
                shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
                before:absolute before:inset-0 before:rounded-xl md:before:rounded-full
-               before:bg-gradient-to-br before:from-white/50 before:to-white/5
+               before:bg-gradient-to-br before:from-white/30 before:to-white/5
                before:border before:border-white/20 before:-z-10
                ${
                  isOpen
