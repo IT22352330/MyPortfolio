@@ -15,8 +15,10 @@ export const content = {
     description: "Engineering tomorrow through code, design, and intelligent systems",
     button1:"View My Work",
     button2:"Let's Collaborate",
-    FloatingTex1:"Future Vision",
-    FloatingTex2:"Contact & Links",
+    floatingTex1:"Future Vision",
+    floatingTex2:"Contact & Links",
+    robotText:"Hey! Maybe I can help you.",
+    styleText: '𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼 𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼',
   },
   about: {
     title: "About Me",

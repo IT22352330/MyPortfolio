@@ -26,6 +26,7 @@ export default function Header() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+
   return (
     <>
       <header
