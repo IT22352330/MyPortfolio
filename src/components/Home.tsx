@@ -10,124 +10,14 @@ import Call from "../assets/images/Call.png";
 import Profile from "./layouts/Profile";
 import Contact from "./layouts/Contact";
 import ChatBot from "./layouts/ChatBot";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect} from "react";
+import { ScrambleText } from "@/hooks/scrambleText/ScrambleText";
+import { useInView } from "@/hooks/InViewHook";
 
-type ScrambleTextProps = {
-  children: React.ReactNode;
-  className?: string;
-  scrambleSpeed?: number;
-  revealDelay?: number;
-  trigger?: boolean;
-  scrambleChars?: string;
-};
-
-const ScrambleText = ({
-  children,
-  className = "",
-  scrambleSpeed = 50,
-  revealDelay = 100,
-  trigger = true,
-  scrambleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*",
-}: ScrambleTextProps) => {
-  const [displayText, setDisplayText] = useState("");
-  const [isAnimating, setIsAnimating] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const originalText = typeof children === "string" ? children : "";
-
-  const scrambleEffect = () => {
-    if (isAnimating || !originalText) return;
-
-    setIsAnimating(true);
-    let iterations = 0;
-    const maxIterations = originalText.length;
-
-    intervalRef.current = setInterval(() => {
-      setDisplayText(
-        originalText
-          .split("")
-          .map((char, index) => {
-            if (index < iterations) {
-              return originalText[index];
-            }
-
-            if (char === " ") {
-              return " ";
-            }
-
-            return scrambleChars[
-              Math.floor(Math.random() * scrambleChars.length)
-            ];
-          })
-          .join("")
-      );
-
-      if (iterations >= maxIterations) {
-        clearInterval(intervalRef.current!);
-        setDisplayText(originalText);
-        setIsAnimating(false);
-      }
-
-      iterations += 1 / 3;
-    }, scrambleSpeed);
-  };
-
-  useEffect(() => {
-    if (trigger && originalText) {
-      setDisplayText(
-        originalText
-          .split("")
-          .map((char) =>
-            char === " "
-              ? " "
-              : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]
-          )
-          .join("")
-      );
-
-      timeoutRef.current = setTimeout(() => {
-        scrambleEffect();
-      }, revealDelay);
-    }
-
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [trigger, originalText]);
-
-  useEffect(() => {
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
-  return (
-    <span
-      className={`${className} ${isAnimating ? "font-mono" : ""}`}
-      style={{
-        fontFamily: isAnimating ? "monospace" : "monospace",
-        letterSpacing: isAnimating ? "0.02em" : "0.02em",
-      }}
-    >
-      {displayText || originalText}
-    </span>
-  );
-};
 
 export default function Home() {
   const [activeComponent, setActiveComponent] = useState("profile");
-  const [startAnimation, setStartAnimation] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setStartAnimation(true);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
+  const { ref, inView } = useInView(0.3); 
 
   const glassStyle = `
   bg-gradient-to-tr from-white/30 to-white/10
@@ -138,6 +28,7 @@ export default function Home() {
 
   return (
     <section
+      ref={ref}
       id="home"
       className="max-w-full md:h-screen p-4 flex md:flex-row flex-col justify-center md:pt-20"
     >
@@ -177,7 +68,7 @@ export default function Home() {
         <div className="flex md:flex-row flex-col z-10">
           <h2 className="md:text-8xl text-6xl font-bold text-[#1F2937] mr-4 Inherit">
             <ScrambleText
-              trigger={startAnimation}
+              trigger={inView}
               scrambleSpeed={30}
               revealDelay={200}
             >
@@ -186,7 +77,7 @@ export default function Home() {
           </h2>
           <h2 className="md:text-8xl text-6xl font-bold bg-gradient-to-l from-cyan-400 to-[#6B7280] bg-clip-text text-transparent">
             <ScrambleText
-              trigger={startAnimation}
+              trigger={inView}
               scrambleSpeed={30}
               revealDelay={1000}
             >
@@ -194,11 +85,11 @@ export default function Home() {
             </ScrambleText>
           </h2>
         </div>
-        <p className="text-[#1F2937] md:text-3xl text-2xl font-bold mt-4 z-10">
+        <p className="text-[#1F2937] md:text-3xl text-2xl font-semibold mt-4 z-10">
           {content.home.subRole.map((role, i) => (
             <span key={i} className="block">
               <ScrambleText
-                trigger={startAnimation}
+                trigger={inView}
                 scrambleSpeed={40}
                 revealDelay={1800 + i * 400}
               >
@@ -207,9 +98,9 @@ export default function Home() {
             </span>
           ))}
         </p>
-        <p className="text-[#6B7280] text-lg font-bold mt-1 mb-4 z-10">
+        <p className="text-[#6B7280] text-md font-mono mt-1 mb-4 z-10">
           <ScrambleText
-            trigger={startAnimation}
+            trigger={inView}
             scrambleSpeed={25}
             revealDelay={3200}
           >
@@ -351,7 +242,7 @@ export default function Home() {
     sm:w-48 sm:h-48 
     md:top-20 md:right-30 md:w-80 md:h-80 
     lg:w-[600px] lg:h-[600px] 
-    rounded-full overflow-hidden ${glassStyle} orbit-2
+    rounded-full overflow-hidden ${glassStyle} orbit-2 z-5
   `}
               />
             </button>
@@ -361,10 +252,10 @@ export default function Home() {
             {activeComponent === "chatbot" && <ChatBot />}
           </div>
 
-          <div className="flex justify-end my-8 relative">
+          <div className="flex justify-end my-8 relative z-10">
             <button
               onClick={() => setActiveComponent("chatbot")}
-              className="relative group"
+              className="relative group hover:scale-105 transition-transform duration-900"
             >
               <div className="relative w-12 h-16 md:w-16 md:h-12 lg:w-20 lg:h-20 smooth-float hover-stop">
                 <Image

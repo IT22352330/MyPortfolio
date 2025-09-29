@@ -21,10 +21,49 @@ export const content = {
     styleText: '𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼 𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼',
   },
   about: {
-    title: "About Me",
-    description: `I’m Malith Gihan, a Software Engineering undergraduate with experience 
-    in React Native, TypeScript, Python, Go, Spring Boot, and software architecture. 
-    I also have a background in graphic design.`,
+    title1: "About",
+    title2: "Me",
+    topic1: "Bio",
+    topic2: "Experience",
+    topic3: "Education",
+    topic4: "Skills",
+    bioDescription: `I’m Malith Gihan, a Software Engineering undergraduate and React
+                Native developer, driven to craft digital solutions that shape
+                the future. With hands-on experience in mobile development,
+                system design, and graphics, I bring a balance of creativity and
+                technical precision to every project.`,
+    experience:[
+    {
+      title: "React Native Intern Developer",
+      subTitle:
+        "Mobile application development, contact management, order tracking, real-time updates.",
+    },
+    {
+      title: "Freelance Graphic Designer ",
+      subTitle: "Branding, UI/UX design, digital illustrations.",
+    },
+  ],
+  educations: [
+    { title: "BSc (Hons) in Software Engineering", subTitle: "Ongoing" },
+    { title: "Diploma in Physiology", subTitle: "Ongoing" },
+    {
+      title: "Diploma in English Language and Literature",
+      subTitle: "Completed",
+    },
+    { title: "Diploma in Graphic Design", subTitle: "Completed" },
+  ],
+  skills: [
+    {
+      title: "Technical",
+      subTitle:
+        "React Native, React, Node.js, Docker, Redux, Tailwind, MongoDB, REST APIs, Microservices.",
+    },
+    {
+      title: "Soft",
+      subTitle:
+        "Communication, teamwork, adaptability, problem-solving, leadership.",
+    },
+  ]
   },
   projects: [
     { name: "Food Delivery App", tech: "React, Node.js", link: "#" },
