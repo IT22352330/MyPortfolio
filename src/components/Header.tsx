@@ -6,7 +6,7 @@ import moreLogo from "../assets/icons/more.png";
 import closeLogo from "../assets/icons/close.png";
 import leftLogo from "../assets/icons/left.png";
 
-import { content } from "@/content";
+import { content } from "@/public/content";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(true);
@@ -29,14 +29,15 @@ export default function Header() {
   return (
     <>
       <header
+        onClick={(e) => e.stopPropagation()}
         className={`fixed top-5 right-5 md:top-10 md:right-10
-               w-[50%] md:w-auto z-50
-               border border-white/20 rounded-xl md:rounded-full
-               py-3 px-6 transform transition-all duration-700 ease-in-out
-               backdrop-blur-lg bg-white/10
+               w-[18%] md:w-auto z-50
+               border border-white/20 rounded-full
+               py-6 md:py-3 px-6 transform transition-all duration-700 ease-in-out
+               backdrop-blur-md bg-white/10
                shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
-               before:absolute before:inset-0 before:rounded-xl md:before:rounded-full
-               before:bg-gradient-to-br before:from-white/50 before:to-white/5
+               before:absolute before:inset-0 before:rounded-full md:before:rounded-full
+               before:bg-gradient-to-br before:from-white/30 before:to-white/5
                before:border before:border-white/20 before:-z-10
                ${
                  isOpen
@@ -52,15 +53,15 @@ export default function Header() {
               href={link.href}
               className="flex items-center text-[#1F2937] hover:text-[#1F2937]  hover:bg-[radial-gradient(ellipse,rgba(6,182,212,0.4)_0%,rgba(6,182,212,0)_80%)] font-semibold transition-all duration-300 hover:scale-105"
             >
-              <Image
-                src={link.icon}
-                alt={`${link.label} icon`}
-                width={12}
-                height={12}
-                className="mr-3 mb-1"
-                priority
-              />
-              {link.label}
+              <div className="relative w-[15px] h-[17px] md:w-[15px] md:h-[12px] lg:w-[12px] lg:h-[12px] md:mr-3 mb-1 md:mb-0">
+                <Image
+                  src={link.icon}
+                  alt={`${link.label} icon`}
+                  fill
+                  priority
+                />
+              </div>
+              <span className=" md:block hidden">{link.label}</span>
             </a>
           ))}
 
@@ -95,6 +96,13 @@ export default function Header() {
           </button>
         </nav>
       </header>
+
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-40 md:hidden"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
 
       {!isOpen && (
         <div className="fixed top-5 right-5 md:top-10 md:right-10">
