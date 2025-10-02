@@ -6,7 +6,7 @@ import moreLogo from "../assets/icons/more.png";
 import closeLogo from "../assets/icons/close.png";
 import leftLogo from "../assets/icons/left.png";
 
-import { content } from "@/content";
+import { content } from "@/public/content";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(true);

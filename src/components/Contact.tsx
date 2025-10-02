@@ -1,4 +1,4 @@
-import { content } from "@/content";
+import { content } from "@/public/content";
 
 export default function Contact() {
   return (

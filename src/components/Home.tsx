@@ -1,6 +1,6 @@
 "use client";
 
-import { content } from "@/content";
+import { content } from "@/public/content";
 import Image from "next/image";
 
 import QRcode from "../assets/images/qrCode.webp";
