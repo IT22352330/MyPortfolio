@@ -10,7 +10,8 @@ import Call from "../assets/images/Call.png";
 import Profile from "./layouts/Profile";
 import Contact from "./layouts/Contact";
 import ChatBot from "./layouts/ChatBot";
-import { useState, useEffect} from "react";
+import Vision from "./layouts/Vision";
+import { useState} from "react";
 import { ScrambleText } from "@/hooks/scrambleText/ScrambleText";
 import { useInView } from "@/hooks/InViewHook";
 
@@ -45,7 +46,7 @@ export default function Home() {
       z-0 rotate-continuous-2
     `}
         >
-          <svg viewBox="0 0 300 300">
+          {/* <svg viewBox="0 0 300 300">
             <defs>
               <path
                 id="circlePath2"
@@ -62,7 +63,7 @@ export default function Home() {
                 {content.home.styleText}
               </textPath>
             </text>
-          </svg>
+          </svg> */}
         </div>
 
         <div className="flex md:flex-row flex-col z-10">
@@ -142,7 +143,7 @@ export default function Home() {
         <div className="flex flex-col justify-between items-center">
           <div className="flex flex-col items-center">
             <button
-              onClick={() => setActiveComponent("chatbot")}
+              onClick={() => setActiveComponent("vision")}
               className="relative"
             >
               <div
@@ -250,6 +251,7 @@ export default function Home() {
             {activeComponent === "profile" && <Profile />}
             {activeComponent === "contact" && <Contact />}
             {activeComponent === "chatbot" && <ChatBot />}
+            {activeComponent === "vision" && <Vision />}
           </div>
 
           <div className="flex justify-end my-8 relative z-10">

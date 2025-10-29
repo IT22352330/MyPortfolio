@@ -12,7 +12,7 @@ type ListItem = {
 };
 
 export default function About() {
-  const [triggerAnimation, setTriggerAnimation] = useState(false);
+  const [, setTriggerAnimation] = useState(false);
   const { ref, inView } = useInView(0.3);
 
   useEffect(() => {
@@ -189,7 +189,7 @@ export default function About() {
       <section
         ref={ref}
         id="about"
-        className="max-w-full md:h-screen md:mx-[20%] p-4 small-mobile-spacing flex flex-col justify-start md:pt-20 pt-10  md:space-y-10 space-y-6"
+        className="max-w-full md:h-screen md:mx-[20%] small-mobile-spacing flex flex-col justify-start md:space-y-10 space-y-6 md:my-10"
       >
         <div className="border-[#1F2937] border-[1px] animate-border z-1" />
 

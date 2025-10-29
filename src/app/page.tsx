@@ -12,7 +12,6 @@ export default function HomePage() {
         <Home />
         <About />
         <Projects />
-        <Contact />
       </main>
     </div>
   );
