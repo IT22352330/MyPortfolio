@@ -13,7 +13,7 @@ import LinuxLog from "../assets/lan_Icons/linux.png";
 import PhotoshopLog from "../assets/lan_Icons/photoshop.png";
 import IllustratorLog from "../assets/lan_Icons/illustrator.png";
 import AfterEffectLog from "../assets/lan_Icons/after-effects.png";
-import IndesignLog from "../assets/lan_Icons/indesign.png";
+import InDesignLog from "../assets/lan_Icons/indesign.png";
 import Robot from "@/assets/images/delivery_robot.png";
 import Trans from "@/assets/images/trans.png";
 import Bulb from "@/assets/images/smart bulb.png";
@@ -23,14 +23,14 @@ import {
   Github,
   Phone,
   Home,
-  User,
+  Info,
   FolderKanban,
 } from "lucide-react";
 
 export const content = {
   links: [
     { label: "Home", href: "#home", icon: Home },
-    { label: "About", href: "#about", icon: User },
+    { label: "About", href: "#about", icon: Info },
     { label: "Projects", href: "#projects", icon: FolderKanban },
   ],
   home: {
@@ -49,6 +49,53 @@ export const content = {
     floatingTex2: "Contact & Links",
     robotText: "Hey! Maybe I can help you.",
     styleText: "𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼 𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼",
+  },contact: {
+    title: "Contact & Links",
+    links: [
+      {
+        label: "Email",
+        value: "malithgihan099@gmail.com",
+        href: "mailto:malithgihan099@gmail.com",
+        icon: Mail,
+        external: false,
+      },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/MalithGihan",
+        href: "https://linkedin.com/in/malith-gihan-",
+        icon: Linkedin,
+        external: true,
+      },
+      {
+        label: "GitHub",
+        value: "github.com/MalithGihan",
+        href: "https://github.com/MalithGihan",
+        icon: Github,
+        external: true,
+      },
+      {
+        label: "Behance",
+        value: "behance.net/MalithGihan",
+        href: "https://behance.net/MalithGihan",
+        customIcon: "Bē",
+        iconClassName:
+          "bg-gray-800 rounded flex items-center justify-center text-white text-xs font-bold",
+        external: true,
+      },
+      {
+        label: "Phone",
+        value: "+94 70 338 7938",
+        href: "tel:+94703387938",
+        icon: Phone,
+        external: false,
+      },
+    ],
+    cv: {
+      text: "Please download CV from",
+      linkText: "here",
+      link: "/assets/cv/Malith_Gihan_Resume.pdf",
+      qr: true,
+    },
   },
   about: {
     title1: "About",
@@ -109,7 +156,7 @@ export const content = {
       { icon: PhotoshopLog, alt: "Adobe Photoshop" },
       { icon: IllustratorLog, alt: "Adobe Illustrator" },
       { icon: AfterEffectLog, alt: "Adobe After Effects" },
-      { icon: IndesignLog, alt: "Adobe InDesign" },
+      { icon: InDesignLog, alt: "Adobe InDesign" },
     ],
   },
   projects: {
@@ -145,53 +192,6 @@ export const content = {
         image: Bulb,
       },
     ],
-  },
-  contact: {
-    title: "Contact & Links",
-    links: [
-      {
-        label: "Email",
-        value: "malithgihan099@gmail.com",
-        href: "mailto:malithgihan099@gmail.com",
-        icon: Mail,
-        external: false,
-      },
-      {
-        label: "LinkedIn",
-        value: "linkedin.com/MalithGihan",
-        href: "https://linkedin.com/in/MalithGihan",
-        icon: Linkedin,
-        external: true,
-      },
-      {
-        label: "GitHub",
-        value: "github.com/MalithGihan",
-        href: "https://github.com/MalithGihan",
-        icon: Github,
-        external: true,
-      },
-      {
-        label: "Behance",
-        value: "behance.net/MalithGihan",
-        href: "https://behance.net/MalithGihan",
-        customIcon: "Bē",
-        iconClassName:
-          "bg-gray-800 rounded flex items-center justify-center text-white text-xs font-bold",
-        external: true,
-      },
-      {
-        label: "Phone",
-        value: "+94 77 123 4567",
-        href: "tel:+94771234567",
-        icon: Phone,
-        external: false,
-      },
-    ],
-    cv: {
-      text: "Please download CV from",
-      linkText: "here",
-      link: "/path-to-your-cv.pdf",
-    },
   },
   futureVision: {
     title: "Future Vision",

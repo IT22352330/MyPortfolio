@@ -14,10 +14,18 @@ export default function Contact() {
 
   return (
     <div className="flex justify-center items-center z-10">
-      <div className={`relative w-60 h-60 sm:w-48 sm:h-48 md:w-80 md:h-80 lg:w-150 lg:h-150 rounded-full overflow-hidden shadow-lg bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 transition-all duration-1000 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`}>
+      <div
+        className={`relative w-60 h-60 sm:w-48 sm:h-48 md:w-80 md:h-80 lg:w-150 lg:h-150 rounded-full overflow-hidden shadow-lg bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 transition-all duration-1000 ${
+          isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
+        }`}
+      >
         <div className="md:mt-12 md:mb-8 flex justify-center items-center"></div>
 
-        <div className={`mt-6 sm:mt-8 md:mt-12 mb-4 sm:mb-6 md:mb-8 md:flex justify-center items-center hidden transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}>
+        <div
+          className={`mt-6 sm:mt-8 md:mt-12 mb-4 sm:mb-6 md:mb-8 md:flex justify-center items-center hidden transition-all duration-700 delay-300 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"
+          }`}
+        >
           <div className="relative w-8 h-8 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 animate-float">
             <Image
               src={Call}
@@ -29,7 +37,11 @@ export default function Contact() {
           </div>
         </div>
 
-        <h1 className={`text-sm sm:text-sm md:text-2xl lg:text-3xl font-bold text-[#1F2937] mb-3 sm:mb-6 md:mb-8 mx-6 sm:mx-8 md:mx-10 lg:mx-15 mt-6 text-center md:text-start transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}>
+        <h1
+          className={`text-sm sm:text-sm md:text-2xl lg:text-3xl font-bold text-[#1F2937] mb-3 sm:mb-6 md:mb-8 mx-6 sm:mx-8 md:mx-10 lg:mx-15 mt-6 text-center md:text-start transition-all duration-700 delay-500 ${
+            isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
+          }`}
+        >
           {content.contact.title}
         </h1>
 
@@ -42,7 +54,11 @@ export default function Contact() {
               return (
                 <div
                   key={index}
-                  className={`flex items-start gap-2 sm:gap-3 text-[#1F2937] transition-all duration-500 hover:translate-x-2 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
+                  className={`flex items-start gap-2 sm:gap-3 text-[#1F2937] transition-all duration-500 hover:translate-x-2 ${
+                    isVisible
+                      ? "opacity-100 translate-x-0"
+                      : "opacity-0 -translate-x-8"
+                  }`}
                   style={{ transitionDelay: `${700 + index * 100}ms` }}
                 >
                   {link.customIcon ? (
@@ -80,18 +96,28 @@ export default function Contact() {
             })}
 
             {content.contact.cv && (
-              <div className={`flex items-start gap-2 sm:gap-3 pt-1 sm:pt-2 transition-all duration-500 hover:translate-x-2 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
-                style={{ transitionDelay: `${700 + contactLinks.length * 100}ms` }}>
-                <FileText className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 flex-shrink-0 transition-transform duration-300 hover:scale-110 hover:rotate-12" />
-                <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] md:text-[12px] pt-1">
-                  <span className="text-[#6B7280]">
+              <div
+                className={`flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2 transition-all duration-500 ${
+                  isVisible
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 -translate-x-8"
+                }`}
+                style={{
+                  transitionDelay: `${700 + contactLinks.length * 100}ms`,
+                }}
+              >
+                <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700 transition-transform duration-300 hover:scale-110 hover:rotate-12" />
+
+                <div className="flex flex-wrap items-center gap-2 text-sm md:text-base">
+                  <span className="text-gray-500">
                     {content.contact.cv.text}
                   </span>
                   <a
                     href={content.contact.cv.link}
-                    className="text-[#1F2937] underline font-bold transition-colors duration-300 hover:text-[#3B82F6]"
+                    download="Malith_Gihan_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="text-[#1F2937] underline font-semibold transition-colors duration-300 hover:text-[#3B82F6]"
                   >
                     {content.contact.cv.linkText}
                   </a>
@@ -103,8 +129,13 @@ export default function Contact() {
 
         <style jsx>{`
           @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            0%,
+            100% {
+              transform: translateY(0px);
+            }
+            50% {
+              transform: translateY(-8px);
+            }
           }
           .animate-float {
             animation: float 3s ease-in-out infinite;

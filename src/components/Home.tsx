@@ -3,7 +3,6 @@
 import { content } from "@/public/content";
 import Image from "next/image";
 
-import QRcode from "../assets/images/qrCode.webp";
 import Chatbot from "../assets/images/chatbot.png";
 import Plans from "../assets/images/Plans.png";
 import Call from "../assets/images/Call.png";
@@ -11,14 +10,15 @@ import Profile from "./layouts/Profile";
 import Contact from "./layouts/Contact";
 import ChatBot from "./layouts/ChatBot";
 import Vision from "./layouts/Vision";
-import { useState} from "react";
+import { useState } from "react";
 import { ScrambleText } from "@/hooks/scrambleText/ScrambleText";
 import { useInView } from "@/hooks/InViewHook";
-
+import { QRCodeCanvas } from "qrcode.react";
 
 export default function Home() {
   const [activeComponent, setActiveComponent] = useState("profile");
-  const { ref, inView } = useInView(0.3); 
+  const { ref, inView } = useInView(0.3);
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
   const glassStyle = `
   bg-gradient-to-tr from-white/30 to-white/10
@@ -68,11 +68,7 @@ export default function Home() {
 
         <div className="flex md:flex-row flex-col z-10">
           <h2 className="md:text-8xl text-6xl font-bold text-[#1F2937] mr-4 Inherit">
-            <ScrambleText
-              trigger={inView}
-              scrambleSpeed={30}
-              revealDelay={200}
-            >
+            <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
               {content.home.title1}
             </ScrambleText>
           </h2>
@@ -100,22 +96,28 @@ export default function Home() {
           ))}
         </p>
         <p className="text-[#6B7280] text-md font-mono mt-1 mb-4 z-10">
-          <ScrambleText
-            trigger={inView}
-            scrambleSpeed={25}
-            revealDelay={3200}
-          >
+          <ScrambleText trigger={inView} scrambleSpeed={25} revealDelay={3200}>
             {content.home.description}
           </ScrambleText>
         </p>
 
         <div className="flex flex-col">
-          <button className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000">
+          <button
+            onClick={() => {
+              document
+                .querySelector("#projects")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000"
+          >
             <span className="bg-gradient-to-l from-cyan-400 to-black bg-clip-text text-transparent">
               {content.home.button1}
             </span>
           </button>
-          <button className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000 ">
+          <button
+            onClick={() => setActiveComponent("contact")}
+            className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000 "
+          >
             <span className="bg-gradient-to-r from-cyan-400 to-black bg-clip-text text-transparent">
               {content.home.button2}
             </span>
@@ -125,13 +127,17 @@ export default function Home() {
         <div
           className={`md:absolute md:mt-0 mt-10 bottom-0 left-25 mb-10 mr-10 p-2 w-24 ${glassStyle} rounded-md flex flex-col items-center text-center`}
         >
-          <Image
-            src={QRcode}
-            alt={`${QRcode} icon`}
-            width={60}
-            height={60}
-            priority
-          />
+          {content.contact.cv.qr && (
+            <div className="mt-3 sm:mt-0">
+              <QRCodeCanvas
+                value={`${baseUrl}${content.contact.cv.link}`}
+                size={80}
+                bgColor="#ffffff"
+                fgColor="#000000"
+                includeMargin={true}
+              />
+            </div>
+          )}
           <p className="text-[#1F2937] font-bold text-sm mt-2">Scan me</p>
           <p className="text-[#6B7280] font-bold text-[8px]">
             Use your phone to scan the QR code and download the CV
