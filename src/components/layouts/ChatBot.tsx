@@ -18,6 +18,7 @@ export default function ChatBot() {
   const [isTyping, setIsTyping] = useState(false);
   const [availableQuestions, setAvailableQuestions] = useState<Question[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const questionScrollRef = useRef<HTMLDivElement | null>(null);
   const initialized = useRef(false);
 
   useEffect(() => {
@@ -43,6 +44,64 @@ export default function ChatBot() {
     }
   }, [messages, isTyping]);
 
+  // Enable horizontal scroll with mouse wheel and drag
+  useEffect(() => {
+    const scrollElement = questionScrollRef.current;
+    if (!scrollElement) return;
+
+    // Mouse wheel horizontal scroll
+    const handleWheel = (e: WheelEvent) => {
+      if (scrollElement.scrollWidth > scrollElement.clientWidth) {
+        e.preventDefault();
+        scrollElement.scrollLeft += e.deltaY;
+      }
+    };
+
+    // Drag to scroll
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+
+    const handleMouseDown = (e: MouseEvent) => {
+      isDown = true;
+      scrollElement.style.cursor = 'grabbing';
+      startX = e.pageX - scrollElement.offsetLeft;
+      scrollLeft = scrollElement.scrollLeft;
+    };
+
+    const handleMouseLeave = () => {
+      isDown = false;
+      scrollElement.style.cursor = 'grab';
+    };
+
+    const handleMouseUp = () => {
+      isDown = false;
+      scrollElement.style.cursor = 'grab';
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - scrollElement.offsetLeft;
+      const walk = (x - startX) * 2;
+      scrollElement.scrollLeft = scrollLeft - walk;
+    };
+
+    scrollElement.addEventListener('wheel', handleWheel, { passive: false });
+    scrollElement.addEventListener('mousedown', handleMouseDown);
+    scrollElement.addEventListener('mouseleave', handleMouseLeave);
+    scrollElement.addEventListener('mouseup', handleMouseUp);
+    scrollElement.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      scrollElement.removeEventListener('wheel', handleWheel);
+      scrollElement.removeEventListener('mousedown', handleMouseDown);
+      scrollElement.removeEventListener('mouseleave', handleMouseLeave);
+      scrollElement.removeEventListener('mouseup', handleMouseUp);
+      scrollElement.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, [availableQuestions]);
+
   const handleQuestionClick = (question: Question) => {
     setMessages((prev) => [...prev, { type: "user", text: question.question }]);
     setAvailableQuestions([]);
@@ -67,14 +126,12 @@ export default function ChatBot() {
   return (
     <div className="flex justify-center items-center z-10">
       <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-150 lg:h-150 rounded-full overflow-hidden shadow-lg bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10">
-        {/* Header */}
-        <div className="pt-3 sm:pt-4 md:pt-10 lg:pt-12 pb-2 sm:pb-3 md:pb-10">
-          <h1 className="text-sm sm:text-base md:text-2xl lg:text-3xl font-bold text-[#1F2937] text-center px-4">
+        <div className="pt-3 sm:pt-4 md:pt-10 lg:pt-12 pb-2 sm:pb-3 md:pb-4">
+          <h1 className="text-sm sm:text-base md:text-2xl lg:text-3xl font-bold text-[#1F2937] text-center px-6 pb-6">
             {content.chatbot.title}
           </h1>
         </div>
 
-        {/* Chat Messages - Increased height for mobile */}
         <div
           ref={scrollRef}
           className="overflow-y-auto h-[calc(100%-120px)] sm:h-[calc(100%-140px)] md:h-[calc(100%-240px)] lg:h-[calc(100%-320px)] px-3 sm:px-4 md:px-8 lg:px-12 pb-3 sm:pb-4 custom-scrollbar"
@@ -87,7 +144,6 @@ export default function ChatBot() {
                   msg.type === "user" ? "flex-row-reverse" : "flex-row"
                 }`}
               >
-                {/* Avatar */}
                 <div className="relative w-6 h-6 sm:w-8 sm:h-8 md:w-12 md:h-12 flex-shrink-0">
                   <Image
                     src={msg.type === "bot" ? Chatbot : UserIcon}
@@ -97,7 +153,6 @@ export default function ChatBot() {
                   />
                 </div>
 
-                {/* Message Bubble */}
                 <div
                   className={`max-w-[70%] p-2 sm:p-2.5 md:p-4 rounded-2xl shadow-sm text-[10px] sm:text-xs md:text-base leading-relaxed ${
                     msg.type === "user"
@@ -110,7 +165,6 @@ export default function ChatBot() {
               </div>
             ))}
 
-            {/* Typing Indicator */}
             {isTyping && (
               <div className="flex gap-2 sm:gap-3 items-start animate-slideIn">
                 <div className="relative w-6 h-6 sm:w-8 sm:h-8 md:w-12 md:h-12 flex-shrink-0">
@@ -133,15 +187,18 @@ export default function ChatBot() {
           </div>
         </div>
 
-     
-        <div className="absolute bottom-2 sm:bottom-4 md:bottom-8 left-15 right-15 md:left-25 md:right-30">
-          <div className="overflow-x-auto hide-scrollbar px-3 sm:px-4 md:px-8 lg:px-12">
+
+        <div className="absolute bottom-2 sm:bottom-4 md:bottom-8 md:left-25 md:right-30 left-15 right-10">
+          <div 
+            ref={questionScrollRef}
+            className="overflow-x-auto hide-scrollbar px-3 sm:px-4 md:px-8 lg:px-12 cursor-grab select-none"
+          >
             <div className="flex gap-2 sm:gap-2.5 md:gap-3 pb-1 sm:pb-2">
               {availableQuestions.map((q, index) => (
                 <button
                   key={q.id}
                   onClick={() => handleQuestionClick(q)}
-                  className="px-2.5 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-3 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white rounded-full text-[10px] sm:text-xs md:text-md font-medium shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300 animate-fadeIn whitespace-nowrap flex-shrink-0"
+                  className="px-2.5 sm:px-3 md:px-6 py-1.5 sm:py-2 md:py-3 bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white rounded-full text-[10px] sm:text-xs md:text-md font-medium shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300 animate-fadeIn whitespace-nowrap flex-shrink-0 pointer-events-auto"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   {q.buttonText}

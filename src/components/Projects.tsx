@@ -78,7 +78,7 @@ export default function Projects() {
         className="min-h-screen bg-black py-10 px-4 sm:py-12 md:py-16 md:px-8 lg:py-20 lg:px-16 xl:py-24 xl:px-24 2xl:px-24 flex flex-col"
       >
         <div className="mb-12 px-4 md:px-8 lg:px-16 xl:px-24 2xl:px-24">
-          <h2 className="text-[2rem] md:text-5xl font-bold text-white m-0 transition-transform duration-300 hover:scale-105">
+          <h2 className="text-[2rem] md:text-5xl font-bold text-white m-0">
             <ScrambleText trigger={inView}>{projects.title}</ScrambleText>
           </h2>
         </div>

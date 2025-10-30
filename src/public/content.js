@@ -1,6 +1,4 @@
-import homeLogo from "../assets/icons/Home.png";
-import aboutLogo from "../assets/icons/About.png";
-import projectLogo from "../assets/icons/Projects.png";
+
 import ReactLog from "../assets/lan_Icons/physics.png";
 import NodeLog from "../assets/lan_Icons/node-js.png";
 import JavaLog from "../assets/lan_Icons/java.png";
@@ -19,14 +17,21 @@ import IndesignLog from "../assets/lan_Icons/indesign.png";
 import Robot from "@/assets/images/delivery_robot.png";
 import Trans from "@/assets/images/trans.png";
 import Bulb from "@/assets/images/smart bulb.png";
-import { Mail, Linkedin, Github, Phone } from "lucide-react";
-
+import {
+  Mail,
+  Linkedin,
+  Github,
+  Phone,
+  Home,
+  User,
+  FolderKanban,
+} from "lucide-react";
 
 export const content = {
   links: [
-    { label: "Home", href: "#home", icon: homeLogo },
-    { label: "About", href: "#about", icon: aboutLogo },
-    { label: "Projects", href: "#projects", icon: projectLogo },
+    { label: "Home", href: "#home", icon: Home },
+    { label: "About", href: "#about", icon: User },
+    { label: "Projects", href: "#projects", icon: FolderKanban },
   ],
   home: {
     title1: "Malith",
@@ -114,7 +119,8 @@ export const content = {
         id: 1,
         name: "Food Delivery System (Web + Mobile)",
         role: "Full-Stack Developer (Microservices)",
-        problem: "Local restaurants lacked a unified platform for online food delivery.",
+        problem:
+          "Local restaurants lacked a unified platform for online food delivery.",
         bgColor: "#1F2937",
         link: "https://github.com/IT22000644/GrubGo",
         image: Robot,
@@ -123,7 +129,8 @@ export const content = {
         id: 2,
         name: "SE-ES Translator Mobile App",
         role: "UI Designer & App Developer",
-        problem: "Mobile app built with React Native & Firebase to support real-time translations between Sinhala-English.",
+        problem:
+          "Mobile app built with React Native & Firebase to support real-time translations between Sinhala-English.",
         bgColor: "#06B6D4",
         link: "https://github.com/MalithGihan/SE-ES-Translator",
         image: Trans,
@@ -168,7 +175,8 @@ export const content = {
         value: "behance.net/MalithGihan",
         href: "https://behance.net/MalithGihan",
         customIcon: "Bē",
-        iconClassName: "bg-gray-800 rounded flex items-center justify-center text-white text-xs font-bold",
+        iconClassName:
+          "bg-gray-800 rounded flex items-center justify-center text-white text-xs font-bold",
         external: true,
       },
       {
@@ -190,63 +198,69 @@ export const content = {
     timeline: [
       {
         year: "2026",
-        description: "Graduate in **Software Engineering**. Continue research in **Software Architecture**, while also starting to explore **Robotics Engineering** as a side interest.",
+        description:
+          "Graduate in **Software Engineering**. Continue research in **Software Architecture**, while also starting to explore **Robotics Engineering** as a side interest.",
         highlight: false,
       },
       {
         year: "2027",
-        description: "Grow as a **software engineer** specializing in AI-driven systems. Alongside, experiment with robotics projects that merge hardware with intelligent software.",
+        description:
+          "Grow as a **software engineer** specializing in AI-driven systems. Alongside, experiment with robotics projects that merge hardware with intelligent software.",
         highlight: true,
       },
       {
         year: "2029",
-        description: "Take on lead roles in product development and larger-scale **AI/edge computing** projects. Keep refining robotics knowledge as a parallel passion.",
+        description:
+          "Take on lead roles in product development and larger-scale **AI/edge computing** projects. Keep refining robotics knowledge as a parallel passion.",
         highlight: false,
       },
       {
         year: "2030+",
-        description: "Build my own tech company, focusing on intelligent software systems with potential extensions into **robotics innovations**.",
+        description:
+          "Build my own tech company, focusing on intelligent software systems with potential extensions into **robotics innovations**.",
         highlight: true,
       },
     ],
   },
   chatbot: {
     title: "Chatbot Assistant",
-    initialMessages: [
-      "Hello...",
-      "How can I help you?"
-    ],
+    initialMessages: ["Hello...", "How can I help you?"],
     questions: [
       {
         id: 1,
         buttonText: "Who are you?",
         question: "Who are you?",
-        answer: "Well, I'm Malith Gihan, a Software Engineering undergraduate and React Native developer passionate about building intelligent, user-friendly applications."
+        answer:
+          "Well, I'm Malith Gihan, a Software Engineering undergraduate and React Native developer passionate about building intelligent, user-friendly applications.",
       },
       {
         id: 2,
         buttonText: "What skills do you have?",
         question: "What skills do you have?",
-        answer: "I specialize in React Native, TypeScript, JavaScript, and mobile app development. I'm also experienced in UI/UX design, API integration, and building scalable applications."
+        answer:
+          "I specialize in React Native, TypeScript, JavaScript, and mobile app development. I'm also experienced in UI/UX design, API integration, and building scalable applications.",
       },
       {
         id: 3,
         buttonText: "Show me your projects",
         question: "Show me your projects",
-        answer: "I've worked on various projects including mobile applications, web platforms, and automation tools. Check out my portfolio section to see detailed case studies of my work!"
+        answer:
+          "I've worked on various projects including mobile applications, web platforms, and automation tools. Check out my portfolio section to see detailed case studies of my work!",
       },
       {
         id: 4,
         buttonText: "What's your future vision?",
         question: "What's your future vision?",
-        answer: "I aim to become a leading software engineer specializing in AI-driven systems, while exploring robotics innovations. My goal is to build my own tech company focusing on intelligent software solutions."
+        answer:
+          "I aim to become a leading software engineer specializing in AI-driven systems, while exploring robotics innovations. My goal is to build my own tech company focusing on intelligent software solutions.",
       },
       {
         id: 5,
         buttonText: "How can I contact you?",
         question: "How can I contact you?",
-        answer: "You can reach me via email at malithgihan099@gmail.com, or connect with me on LinkedIn and GitHub. I'm always open to exciting opportunities and collaborations!"
-      }
-    ]
-  }
+        answer:
+          "You can reach me via email at malithgihan099@gmail.com, or connect with me on LinkedIn and GitHub. I'm always open to exciting opportunities and collaborations!",
+      },
+    ],
+  },
 };
