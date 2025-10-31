@@ -97,7 +97,7 @@ export default function Contact() {
 
             {content.contact.cv && (
               <div
-                className={`flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2 transition-all duration-500 ${
+                className={`flex flex-row items-start ml-1 sm:items-center gap-1 pt-2 transition-all duration-500 ${
                   isVisible
                     ? "opacity-100 translate-x-0"
                     : "opacity-0 -translate-x-8"
@@ -106,9 +106,9 @@ export default function Contact() {
                   transitionDelay: `${700 + contactLinks.length * 100}ms`,
                 }}
               >
-                <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700 transition-transform duration-300 hover:scale-110 hover:rotate-12" />
+                <FileText className="w-4 h-4 sm:w-3 sm:h-3 md:h-5 md:w-5 md:mr-2  text-gray-700 transition-transform duration-300 hover:scale-110 hover:rotate-12" />
 
-                <div className="flex flex-wrap items-center gap-2 text-sm md:text-base">
+                <div className="flex flex-wrap items-center gap-2 text-[9px] md:text-xs">
                   <span className="text-gray-500">
                     {content.contact.cv.text}
                   </span>

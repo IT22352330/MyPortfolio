@@ -6,6 +6,7 @@ import Image from "next/image";
 import Chatbot from "../assets/images/chatbot.png";
 import Plans from "../assets/images/Plans.png";
 import Call from "../assets/images/Call.png";
+import MyLogo from "../assets/logo/myLogo.png";
 import Profile from "./layouts/Profile";
 import Contact from "./layouts/Contact";
 import ChatBot from "./layouts/ChatBot";
@@ -14,11 +15,22 @@ import { useState } from "react";
 import { ScrambleText } from "@/hooks/scrambleText/ScrambleText";
 import { useInView } from "@/hooks/InViewHook";
 import { QRCodeCanvas } from "qrcode.react";
+import PhotoshopLog from "../assets/lan_Icons/photoshop.png";
+import IllustratorLog from "../assets/lan_Icons/illustrator.png";
+import AfterEffectLog from "../assets/lan_Icons/after-effects.png";
+import InDesignLog from "../assets/lan_Icons/indesign.png";
 
 export default function Home() {
   const [activeComponent, setActiveComponent] = useState("profile");
   const { ref, inView } = useInView(0.3);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+
+  const logos = [
+    { src: PhotoshopLog, alt: "Photoshop Logo" },
+    { src: IllustratorLog, alt: "Illustrator Logo" },
+    { src: AfterEffectLog, alt: "After Effects Logo" },
+    { src: InDesignLog, alt: "InDesign Logo" },
+  ];
 
   const glassStyle = `
   bg-gradient-to-tr from-white/30 to-white/10
@@ -124,24 +136,69 @@ export default function Home() {
           </button>
         </div>
 
-        <div
-          className={`md:absolute md:mt-0 mt-10 bottom-0 left-25 mb-10 mr-10 p-2 w-24 ${glassStyle} rounded-md flex flex-col items-center text-center`}
-        >
-          {content.contact.cv.qr && (
-            <div className="mt-3 sm:mt-0">
-              <QRCodeCanvas
-                value={`${baseUrl}${content.contact.cv.link}`}
-                size={80}
-                bgColor="#ffffff"
-                fgColor="#000000"
-                includeMargin={true}
-              />
+        <div className="flex flex-row md:absolute md:mt-0 mt-10 bottom-0 left-25 mb-10 mr-10">
+          <div
+            className={` p-2 w-24 ${glassStyle} rounded-md flex flex-col items-center text-center`}
+          >
+            {content.contact.cv.qr && (
+              <div className="mt-3 sm:mt-0">
+                <QRCodeCanvas
+                  value={`${baseUrl}${content.contact.cv.link}`}
+                  size={80}
+                  bgColor="#ffffff"
+                  fgColor="#000000"
+                  includeMargin={true}
+                />
+              </div>
+            )}
+            <p className="text-[#1F2937] font-bold text-sm mt-2">Scan me</p>
+            <p className="text-[#6B7280] font-bold text-[8px]">
+              Use your phone to scan the QR code or{" "}
+              <span className="text-black">
+                <a
+                  href={content.contact.cv.link}
+                  download="Malith_Gihan_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold transition-colors duration-300 hover:text-[#3B82F6]"
+                >
+                  Download the CV
+                </a>
+              </span>
+            </p>
+          </div>
+
+          <div className="flex flex-row items-baseline-last ml-5">
+            <div className="flex flex-row items-center">
+              {logos.map((logo, index) => (
+                <div key={index} className="mr-3 last:mr-0 items-center">
+                  <div className="relative w-4 h-4 md:w-5 md:h-5 lg:w-5 lg:h-5">
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      fill
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
+                </div>
+              ))}
             </div>
-          )}
-          <p className="text-[#1F2937] font-bold text-sm mt-2">Scan me</p>
-          <p className="text-[#6B7280] font-bold text-[8px]">
-            Use your phone to scan the QR code and download the CV
-          </p>
+            <div className="flex flex-col ml-3">
+              <div className="relative w-4 h-4 md:w-5 md:h-5 lg:w-5 lg:h-5">
+                <Image
+                  src={MyLogo}
+                  alt="My Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <p className="text-black font-bold text-[9px] text-center">
+                MI Graphic Design
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
