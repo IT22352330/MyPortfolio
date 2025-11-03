@@ -14,7 +14,8 @@ type ProjectCardProps = {
   problem: string;
   link: string;
   image: StaticImageData;
-  technologies?: string[];
+  technologies: string[];
+  moreDetails: string;
 };
 
 export function ProjectCard({
@@ -25,7 +26,8 @@ export function ProjectCard({
   link,
   title,
   image,
-  technologies = ["React", "Next.js", "TypeScript"],
+  technologies,
+  moreDetails,
 }: ProjectCardProps) {
   const { ref, inView } = useInView(0.3);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -79,8 +81,7 @@ export function ProjectCard({
                   src={image}
                   alt={title}
                   fill
-                  style={{ objectFit: "fill" }}
-                  className="transition-transform duration-300 hover:scale-105"
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -189,6 +190,19 @@ export function ProjectCard({
                       {tech}
                     </span>
                   ))}
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <h3 className="text-base mb-3 font-semibold">
+                  More Information
+                </h3>
+                <div className="max-h-40 overflow-y-auto pr-2 custom-scrollbar pb-10">
+                  <div className="text-sm leading-relaxed whitespace-pre-line">
+                    {moreDetails.split("\n").map((line, index) => (
+                      <p key={index}>{line}</p>
+                    ))}
+                  </div>
                 </div>
               </div>
 

@@ -1,4 +1,3 @@
-
 import ReactLog from "../assets/lan_Icons/physics.png";
 import NodeLog from "../assets/lan_Icons/node-js.png";
 import JavaLog from "../assets/lan_Icons/java.png";
@@ -16,7 +15,10 @@ import AfterEffectLog from "../assets/lan_Icons/after-effects.png";
 import InDesignLog from "../assets/lan_Icons/indesign.png";
 import Robot from "@/assets/images/delivery_robot.png";
 import Trans from "@/assets/images/trans.png";
-import Bulb from "@/assets/images/smart bulb.png";
+import Delivery from "@/assets/images/delivery boy on scooter.png";
+import Truck from "@/assets/images/delivery truck yellow.png";
+import Medicine from "@/assets/images/blue capsule with granules.png";
+import Laptop from "@/assets/images/top view of laptop, two sheets of paper, cup of tea, pencil and pins.png";
 import {
   Mail,
   Linkedin,
@@ -49,7 +51,8 @@ export const content = {
     floatingTex2: "Contact & Links",
     robotText: "Hey! Maybe I can help you.",
     styleText: "𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼 𓂀 ✦ 𓆣 ✹ 𓊹 ✦ 𓏏 ✺ 𓇳 ✦ 𓉔 ✶ 𓇼",
-  },contact: {
+  },
+  contact: {
     title: "Contact & Links",
     links: [
       {
@@ -104,41 +107,50 @@ export const content = {
     topic2: "Experience",
     topic3: "Education",
     topic4: "Skills",
-    bioDescription: `I’m Malith Gihan, a Software Engineering undergraduate and React
-                Native developer, driven to craft digital solutions that shape
-                the future. With hands-on experience in mobile development,
-                system design, and graphics, I bring a balance of creativity and
-                technical precision to every project.`,
+    bioDescription: `I’m Malith Gihan — a Software Engineering undergraduate, React Native and Full-Stack Developer passionate about crafting impactful digital solutions that shape the future. With hands-on experience in mobile and web application development, system design, and graphic design, I bring a blend of creativity and technical precision to every project.\n\nBeyond development, I’m continuously exploring new technologies and improving my skills in emerging fields like prompt engineering to stay ahead in the evolving tech landscape.`,
     experience: [
       {
-        title: "React Native Intern Developer",
+        title: "React Native Mobile App Developer",
         subTitle:
           "Mobile application development, contact management, order tracking, real-time updates.",
       },
       {
-        title: "Freelance Graphic Designer ",
+        title: "Full-Stack Developer",
+        subTitle:
+          "Web application development, RESTful APIs, database management, user authentication.",
+      },
+      {
+        title: "Freelance Graphic Designer",
         subTitle: "Branding, UI/UX design, digital illustrations.",
       },
     ],
     educations: [
-      { title: "BSc (Hons) in Software Engineering", subTitle: "Ongoing" },
+      {
+        title: "BSc (Hons) in Software Engineering",
+        subTitle: "Ongoing - 2026",
+      },
       { title: "Diploma in Physiology", subTitle: "Ongoing" },
       {
         title: "Diploma in English Language and Literature",
-        subTitle: "Completed",
+        subTitle: "Completed - 2023",
       },
-      { title: "Diploma in Graphic Design", subTitle: "Completed" },
+      { title: "Diploma in Graphic Design", subTitle: "Completed - 2020" },
     ],
     skills: [
       {
         title: "Technical",
         subTitle:
-          "React Native, React, Node.js, Docker, Redux, Tailwind, MongoDB, REST APIs, Microservices.",
+          "React Native, React, Next.js, Node.js, .NET, Spring Boot, Go, Python, Redux, Tailwind, MongoDB, REST APIs, Monolithic, Microservices.",
+      },
+      {
+        title: "OS & Tools",
+        subTitle:
+          "Windows, Linux, Docker, Git, Draw.io, ZAP, AWS, Azure, Visual Studio Code, Android Studio, IntelliJ IDEA, Eclipse, Postman.",
       },
       {
         title: "Soft",
         subTitle:
-          "Communication, teamwork, adaptability, problem-solving, leadership.",
+          "Communication, teamwork, adaptability, problem-solving, leadership, prompt engineering, project management.",
       },
     ],
     logos: [
@@ -160,17 +172,30 @@ export const content = {
     ],
   },
   projects: {
-    title: "Projects",
+    title1: "Projects & ",
+    title2: "Case Studies",
     projects: [
       {
         id: 1,
-        name: "Food Delivery System (Web + Mobile)",
-        role: "Full-Stack Developer (Microservices)",
+        name: "Microservices Food Delivery System",
+        role: "Full-Stack Developer",
         problem:
-          "Local restaurants lacked a unified platform for online food delivery.",
+          "Local restaurants lacked a unified platform for online food delivery and order management.",
         bgColor: "#1F2937",
         link: "https://github.com/IT22000644/GrubGo",
-        image: Robot,
+        image: Delivery,
+        technologies: [
+          "React + Typescript",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "Docker",
+          "Kubernetes",
+          "Minikube",
+          "RESTful APIs",
+        ],
+        moreDetails:
+          "This project implements a microservices architecture to enhance scalability and maintainability. \n\nEach service, such as user management, restaurant management, order processing, and delivery tracking, operates independently, allowing for seamless updates and deployments. \n\nThe system features real-time order tracking, secure payment processing, and an intuitive user interface for both customers and restaurant staff.",
       },
       {
         id: 2,
@@ -181,15 +206,90 @@ export const content = {
         bgColor: "#06B6D4",
         link: "https://github.com/MalithGihan/SE-ES-Translator",
         image: Trans,
+        technologies: [
+          "React Native",
+          "Firebase",
+          "Google Cloud Functions",
+          "MongoDB",
+          "Expo",
+        ],
+        moreDetails:
+          "This app utilizes machine learning models for accurate translations, featuring a user-friendly interface designed for seamless interactions. \n\nIt supports text, providing instant translations to enhance communication between Sinhala and English speakers.",
       },
       {
         id: 3,
-        name: "Task Management App",
+        name: "Digital Clinic Book",
         role: "UI/UX Designer & Developer",
-        problem: "Team collaboration efficiency",
+        problem:
+          "A mobile app to manage and schedule medical appointments, access health records, and receive medication reminders.",
         bgColor: "#6B7280",
-        link: "https://github.com/example/project3",
-        image: Bulb,
+        link: "https://github.com/MalithGihan/CareConnect",
+        image: Medicine,
+        technologies: [
+          "React Native",
+          "Firebase",
+          "Google Cloud Functions",
+          "MongoDB",
+          "Expo",
+        ],
+        moreDetails:
+          "CareConnect is designed to streamline healthcare management for patients. \n\nThe app allows users to easily book appointments with healthcare providers, view and manage their medical records, and receive timely reminders for medication and upcoming appointments. \n\nWith a focus on user experience, CareConnect aims to make healthcare more accessible and organized.",
+      },
+      {
+        id: 4,
+        name: "Vehicle Management System",
+        role: "UI/UX Designer & Backend Developer",
+        problem:
+          "A web application to manage vehicle hire management, vehicle maintenance schedules, track repairs, and monitor fuel consumption for fleet management.",
+        bgColor: "#1F2937",
+        link: "https://github.com/hxshan/itp-vms",
+        image: Truck,
+        technologies: [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "RESTful APIs",
+        ],
+        moreDetails:
+          "The Vehicle Management System is designed to optimize fleet management for businesses. \n\nIt provides features for tracking vehicle bookings, managing maintenance schedules, and monitoring fuel consumption. \n\nWith a focus on efficiency and reliability, this system aims to reduce operational costs and improve overall fleet performance.",
+      },
+      {
+        id: 5,
+        name: "TurtleBot3 Maze & RViz2",
+        role: "Developer & Designer",
+        problem: "Navigate a custom maze with live RViz2 visualization.",
+        bgColor: "#06B6D4",
+        link: "https://github.com/MalithGihan/robot-maze-simulation",
+        image: Robot,
+        technologies: [
+          "ROS 2 (Jazzy)",
+          "Gazebo Sim",
+          "RViz2",
+          "Nav2",
+          "Cartographer",
+        ],
+        moreDetails: "Custom maze world + SLAM + path planning.",
+      },
+      {
+        id: 6,
+        name: "GO-SIM: Microservice Performance Simulator (Ongoing research)",
+        role: "Backend Lead — AMG & APD",
+        problem:
+          "Detect microservice anti-patterns early to cut rework and cost.",
+        bgColor: "#6B7280",
+        link: "https://github.com/orgs/GoSim-25-26J-441/dashboard",
+        image: Laptop,
+        technologies: [
+          "Go",
+          "gRPC + HTTP",
+          "Neo4j",
+          "Graphviz",
+          "Docker",
+          "Next.js (TS)",
+        ],
+        moreDetails:
+          "A microservice performance simulator built in Go, designed to model and analyze the performance of microservice architectures. \n\nIt helps identify potential bottlenecks and anti-patterns in microservice designs, allowing developers to optimize their systems before deployment. \n\nThe simulator provides insights into service interactions, latency, and resource utilization, enabling informed decision-making for architecture improvements.",
       },
     ],
   },
@@ -238,7 +338,7 @@ export const content = {
         buttonText: "What skills do you have?",
         question: "What skills do you have?",
         answer:
-          "I specialize in React Native, TypeScript, JavaScript, and mobile app development. I'm also experienced in UI/UX design, API integration, and building scalable applications.",
+          "I specialize in Web applications, and mobile app development. I'm also experienced in UI/UX design, API integration, and building scalable applications.",
       },
       {
         id: 3,
@@ -249,13 +349,19 @@ export const content = {
       },
       {
         id: 4,
+        buttonText: "How can I contact you?",
+        question: "How can I contact you?",
+        answer: "",
+      },
+      {
+        id: 5,
         buttonText: "What's your future vision?",
         question: "What's your future vision?",
         answer:
           "I aim to become a leading software engineer specializing in AI-driven systems, while exploring robotics innovations. My goal is to build my own tech company focusing on intelligent software solutions.",
       },
       {
-        id: 5,
+        id: 6,
         buttonText: "How can I contact you?",
         question: "How can I contact you?",
         answer:

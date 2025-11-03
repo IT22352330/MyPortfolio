@@ -64,19 +64,19 @@ export default function ChatBot() {
 
     const handleMouseDown = (e: MouseEvent) => {
       isDown = true;
-      scrollElement.style.cursor = 'grabbing';
+      scrollElement.style.cursor = "grabbing";
       startX = e.pageX - scrollElement.offsetLeft;
       scrollLeft = scrollElement.scrollLeft;
     };
 
     const handleMouseLeave = () => {
       isDown = false;
-      scrollElement.style.cursor = 'grab';
+      scrollElement.style.cursor = "grab";
     };
 
     const handleMouseUp = () => {
       isDown = false;
-      scrollElement.style.cursor = 'grab';
+      scrollElement.style.cursor = "grab";
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -87,18 +87,18 @@ export default function ChatBot() {
       scrollElement.scrollLeft = scrollLeft - walk;
     };
 
-    scrollElement.addEventListener('wheel', handleWheel, { passive: false });
-    scrollElement.addEventListener('mousedown', handleMouseDown);
-    scrollElement.addEventListener('mouseleave', handleMouseLeave);
-    scrollElement.addEventListener('mouseup', handleMouseUp);
-    scrollElement.addEventListener('mousemove', handleMouseMove);
+    scrollElement.addEventListener("wheel", handleWheel, { passive: false });
+    scrollElement.addEventListener("mousedown", handleMouseDown);
+    scrollElement.addEventListener("mouseleave", handleMouseLeave);
+    scrollElement.addEventListener("mouseup", handleMouseUp);
+    scrollElement.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      scrollElement.removeEventListener('wheel', handleWheel);
-      scrollElement.removeEventListener('mousedown', handleMouseDown);
-      scrollElement.removeEventListener('mouseleave', handleMouseLeave);
-      scrollElement.removeEventListener('mouseup', handleMouseUp);
-      scrollElement.removeEventListener('mousemove', handleMouseMove);
+      scrollElement.removeEventListener("wheel", handleWheel);
+      scrollElement.removeEventListener("mousedown", handleMouseDown);
+      scrollElement.removeEventListener("mouseleave", handleMouseLeave);
+      scrollElement.removeEventListener("mouseup", handleMouseUp);
+      scrollElement.removeEventListener("mousemove", handleMouseMove);
     };
   }, [availableQuestions]);
 
@@ -160,7 +160,47 @@ export default function ChatBot() {
                       : "bg-gradient-to-r from-cyan-50 to-blue-50 text-[#4B5563] rounded-tl-none"
                   }`}
                 >
-                  {msg.text}
+                  {msg.text ===
+                  "You can reach me via email at malithgihan099@gmail.com, or connect with me on LinkedIn and GitHub. I'm always open to exciting opportunities and collaborations!" ? (
+                    <div className="flex flex-col gap-2 text-[10px] sm:text-xs md:text-sm">
+                      <p className="font-semibold text-[#1F2937]">
+                        📬 Let’s connect!
+                      </p>
+                      <p>
+                        📧{" "}
+                        <a
+                          href="mailto:malithgihan099@gmail.com"
+                          className="text-blue-600 underline hover:text-blue-800"
+                        >
+                          malithgihan099@gmail.com
+                        </a>
+                      </p>
+                      <p>
+                        💼{" "}
+                        <a
+                          href="https://www.linkedin.com/in/malithgihan"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 underline hover:text-blue-800"
+                        >
+                          LinkedIn
+                        </a>
+                      </p>
+                      <p>
+                        💻{" "}
+                        <a
+                          href="https://github.com/malithgihan"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 underline hover:text-blue-800"
+                        >
+                          GitHub
+                        </a>
+                      </p>
+                    </div>
+                  ) : (
+                    msg.text
+                  )}
                 </div>
               </div>
             ))}
@@ -187,9 +227,8 @@ export default function ChatBot() {
           </div>
         </div>
 
-
         <div className="absolute bottom-2 sm:bottom-4 md:bottom-8 md:left-25 md:right-30 left-15 right-10">
-          <div 
+          <div
             ref={questionScrollRef}
             className="overflow-x-auto hide-scrollbar px-3 sm:px-4 md:px-8 lg:px-12 cursor-grab select-none"
           >

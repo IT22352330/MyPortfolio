@@ -191,7 +191,7 @@ export default function About() {
       <section
         ref={ref}
         id="about"
-        className="max-w-full md:h-screen md:mx-[20%] small-mobile-spacing flex flex-col justify-start md:space-y-10 space-y-6 md:my-10"
+        className="max-w-full md:h-screen md:mx-[20%] small-mobile-spacing flex flex-col justify-start md:space-y-10 space-y-6 md:my-5"
       >
         <div className="border-[#1F2937] border-[1px] animate-border z-1" />
 
@@ -260,7 +260,7 @@ export default function About() {
                 </ScrambleText> */}
                 {about.topic1}
               </h5>
-              <p className="md:text-md h-[200px] md:h-[150px] md:w-[700px] text-sm font-medium text-[#6B7280] Inherit leading-relaxed">
+              <div className="md:text-md md:w-[700px] text-sm font-medium text-[#6B7280] Inherit leading-relaxed">
                 {/* <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
@@ -268,8 +268,13 @@ export default function About() {
                 >
                   {about.bioDescription}
                 </ScrambleText> */}
-                {about.bioDescription}
-              </p>
+
+                {about?.bioDescription
+                  ? about.bioDescription
+                      .split("\n")
+                      .map((line, index) => <p key={index}>{line}</p>)
+                  : null}
+              </div>
               <div
                 className="border-[#1F2937] border-[1px] md:mt-6 mt-4"
                 style={{
@@ -309,7 +314,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className=" md:space-y-8 space-y-8  md:mt-20 mobile-section-spacing mobile-sidebar-content tablet-sidebar-content">
+          <div className=" md:space-y-8 space-y-8 md:mt-5 mobile-section-spacing mobile-sidebar-content tablet-sidebar-content">
             <div className="border-[#1F2937] border-[1px] animate-border z-1 md:block hidden" />
 
             <div
