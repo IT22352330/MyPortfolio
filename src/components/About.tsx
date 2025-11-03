@@ -12,7 +12,7 @@ type ListItem = {
 };
 
 export default function About() {
-  const [triggerAnimation, setTriggerAnimation] = useState(false);
+  const [, setTriggerAnimation] = useState(false);
   const { ref, inView } = useInView(0.3);
 
   useEffect(() => {
@@ -31,16 +31,18 @@ export default function About() {
       >
         {item.title && (
           <p className="md:text-md text-sm font-bold text-[#1F2937] Inherit transition-colors duration-300 hover:text-cyan-600">
-            <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
+            {/* <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
               {item.title}
-            </ScrambleText>
+            </ScrambleText> */}
+            {item.title}
           </p>
         )}
         {item.subTitle && (
           <p className="md:text-md text-sm font-medium text-[#6B7280] Inherit">
-            <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
+            {/* <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
               {item.subTitle}
-            </ScrambleText>
+            </ScrambleText> */}
+            {item.subTitle}
           </p>
         )}
       </div>
@@ -189,13 +191,13 @@ export default function About() {
       <section
         ref={ref}
         id="about"
-        className="max-w-full md:h-screen md:mx-[20%] p-4 small-mobile-spacing flex flex-col justify-start md:pt-20 pt-10  md:space-y-10 space-y-6"
+        className="max-w-full md:h-screen md:mx-[20%] small-mobile-spacing flex flex-col justify-start md:space-y-10 space-y-6 md:my-5"
       >
         <div className="border-[#1F2937] border-[1px] animate-border z-1" />
 
         <div className="flex flex-row justify-between mobile-title-wrapper z-10 space-x-4 md:space-x-4 animate-fade-in">
           <div>
-            <h2 className="md:text-5xl text-3xl small-mobile-title font-bold text-[#1F2937] Inherit transition-all duration-300 hover:scale-105">
+            <h2 className="md:text-5xl text-3xl small-mobile-title font-bold text-[#1F2937] Inherit ">
               <ScrambleText
                 trigger={inView}
                 scrambleSpeed={30}
@@ -204,7 +206,7 @@ export default function About() {
                 {about.title1}
               </ScrambleText>
             </h2>
-            <h2 className="md:text-5xl text-3xl small-mobile-title font-bold bg-gradient-to-l from-cyan-400 to-[#6B7280] bg-clip-text text-transparent transition-all duration-300 hover:scale-105">
+            <h2 className="md:text-5xl text-3xl small-mobile-title font-bold bg-gradient-to-l from-cyan-400 to-[#6B7280] bg-clip-text text-transparent ">
               <ScrambleText
                 trigger={inView}
                 scrambleSpeed={30}
@@ -216,7 +218,6 @@ export default function About() {
           </div>
 
           <div className="md:w-[50%] w-full overflow-hidden items-center relative py-6">
-            
             <div className="flex items-center animate-scroll">
               {[...about.logos, ...about.logos, ...about.logos].map(
                 (logo, index) => (
@@ -232,7 +233,6 @@ export default function About() {
                         height={45}
                         className="object-contain grayscale hover:grayscale-0 transition-all duration-300"
                       />
-                      
                     </div>
                   </div>
                 )
@@ -251,23 +251,30 @@ export default function About() {
               }}
             >
               <h5 className="md:text-2xl text-xl small-mobile-section-title font-bold text-[#1F2937] Inherit transition-colors duration-300 hover:text-cyan-600">
-                <ScrambleText
+                {/* <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
                   revealDelay={200}
                 >
                   {about.topic1}
-                </ScrambleText>
+                </ScrambleText> */}
+                {about.topic1}
               </h5>
-              <p className="md:text-md h-[200px] md:h-[150px] md:w-[700px] text-sm font-medium text-[#6B7280] Inherit leading-relaxed">
-                <ScrambleText
+              <div className="md:text-md md:w-[700px] text-sm font-medium text-[#6B7280] Inherit leading-relaxed">
+                {/* <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
                   revealDelay={200}
                 >
                   {about.bioDescription}
-                </ScrambleText>
-              </p>
+                </ScrambleText> */}
+
+                {about?.bioDescription
+                  ? about.bioDescription
+                      .split("\n")
+                      .map((line, index) => <p key={index}>{line}</p>)
+                  : null}
+              </div>
               <div
                 className="border-[#1F2937] border-[1px] md:mt-6 mt-4"
                 style={{
@@ -286,13 +293,14 @@ export default function About() {
               }}
             >
               <h5 className="md:text-2xl text-xl small-mobile-section-title font-bold text-[#1F2937] Inherit transition-colors duration-300 hover:text-cyan-600">
-                <ScrambleText
+                {/* <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
                   revealDelay={200}
                 >
                   {about.topic2}
-                </ScrambleText>
+                </ScrambleText> */}
+                {about.topic2}
               </h5>
               {renderList(about.experience)}
               <div
@@ -306,7 +314,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className=" md:space-y-8 space-y-8  md:mt-20 mobile-section-spacing mobile-sidebar-content tablet-sidebar-content">
+          <div className=" md:space-y-8 space-y-8 md:mt-5 mobile-section-spacing mobile-sidebar-content tablet-sidebar-content">
             <div className="border-[#1F2937] border-[1px] animate-border z-1 md:block hidden" />
 
             <div
@@ -317,13 +325,14 @@ export default function About() {
               }}
             >
               <h5 className="md:text-2xl text-xl small-mobile-section-title font-bold text-[#1F2937] Inherit transition-colors duration-300 hover:text-cyan-600">
-                <ScrambleText
+                {/* <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
                   revealDelay={200}
                 >
                   {about.topic3}
-                </ScrambleText>
+                </ScrambleText> */}
+                {about.topic3}
               </h5>
               {renderList(about.educations)}
               <div
@@ -344,13 +353,14 @@ export default function About() {
               }}
             >
               <h5 className="md:text-2xl text-xl small-mobile-section-title font-bold text-[#1F2937] Inherit transition-colors duration-300 hover:text-cyan-600">
-                <ScrambleText
+                {/* <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
                   revealDelay={200}
                 >
                   {about.topic4}
-                </ScrambleText>
+                </ScrambleText> */}
+                {about.topic4}
               </h5>
               {renderList(about.skills)}
               <div

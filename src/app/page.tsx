@@ -1,5 +1,5 @@
 import About from "@/components/About";
-import Contact from "@/components/Contact";
+import ScrollToTopButton from "@/components/button/ScrollToTopButton";
 import Header from "@/components/Header";
 import Home from "@/components/Home";
 import Projects from "@/components/Projects";
@@ -12,8 +12,9 @@ export default function HomePage() {
         <Home />
         <About />
         <Projects />
-        <Contact />
       </main>
+
+      <ScrollToTopButton />
     </div>
   );
 }

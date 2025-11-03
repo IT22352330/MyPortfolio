@@ -3,21 +3,34 @@
 import { content } from "@/public/content";
 import Image from "next/image";
 
-import QRcode from "../assets/images/qrCode.webp";
 import Chatbot from "../assets/images/chatbot.png";
 import Plans from "../assets/images/Plans.png";
 import Call from "../assets/images/Call.png";
+import MyLogo from "../assets/logo/myLogo.png";
 import Profile from "./layouts/Profile";
 import Contact from "./layouts/Contact";
 import ChatBot from "./layouts/ChatBot";
-import { useState, useEffect} from "react";
+import Vision from "./layouts/Vision";
+import { useState } from "react";
 import { ScrambleText } from "@/hooks/scrambleText/ScrambleText";
 import { useInView } from "@/hooks/InViewHook";
-
+import { QRCodeCanvas } from "qrcode.react";
+import PhotoshopLog from "../assets/lan_Icons/photoshop.png";
+import IllustratorLog from "../assets/lan_Icons/illustrator.png";
+import AfterEffectLog from "../assets/lan_Icons/after-effects.png";
+import InDesignLog from "../assets/lan_Icons/indesign.png";
 
 export default function Home() {
   const [activeComponent, setActiveComponent] = useState("profile");
-  const { ref, inView } = useInView(0.3); 
+  const { ref, inView } = useInView(0.3);
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+
+  const logos = [
+    { src: PhotoshopLog, alt: "Photoshop Logo" },
+    { src: IllustratorLog, alt: "Illustrator Logo" },
+    { src: AfterEffectLog, alt: "After Effects Logo" },
+    { src: InDesignLog, alt: "InDesign Logo" },
+  ];
 
   const glassStyle = `
   bg-gradient-to-tr from-white/30 to-white/10
@@ -45,7 +58,7 @@ export default function Home() {
       z-0 rotate-continuous-2
     `}
         >
-          <svg viewBox="0 0 300 300">
+          {/* <svg viewBox="0 0 300 300">
             <defs>
               <path
                 id="circlePath2"
@@ -62,16 +75,12 @@ export default function Home() {
                 {content.home.styleText}
               </textPath>
             </text>
-          </svg>
+          </svg> */}
         </div>
 
         <div className="flex md:flex-row flex-col z-10">
           <h2 className="md:text-8xl text-6xl font-bold text-[#1F2937] mr-4 Inherit">
-            <ScrambleText
-              trigger={inView}
-              scrambleSpeed={30}
-              revealDelay={200}
-            >
+            <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
               {content.home.title1}
             </ScrambleText>
           </h2>
@@ -99,42 +108,102 @@ export default function Home() {
           ))}
         </p>
         <p className="text-[#6B7280] text-md font-mono mt-1 mb-4 z-10">
-          <ScrambleText
-            trigger={inView}
-            scrambleSpeed={25}
-            revealDelay={3200}
-          >
+          <ScrambleText trigger={inView} scrambleSpeed={25} revealDelay={3200}>
             {content.home.description}
           </ScrambleText>
         </p>
 
         <div className="flex flex-col">
-          <button className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000">
+          <button
+            onClick={() => {
+              document
+                .querySelector("#projects")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000"
+          >
             <span className="bg-gradient-to-l from-cyan-400 to-black bg-clip-text text-transparent">
               {content.home.button1}
             </span>
           </button>
-          <button className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000 ">
+          <button
+            onClick={() => setActiveComponent("contact")}
+            className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000 "
+          >
             <span className="bg-gradient-to-r from-cyan-400 to-black bg-clip-text text-transparent">
               {content.home.button2}
             </span>
           </button>
         </div>
 
-        <div
-          className={`md:absolute md:mt-0 mt-10 bottom-0 left-25 mb-10 mr-10 p-2 w-24 ${glassStyle} rounded-md flex flex-col items-center text-center`}
-        >
-          <Image
-            src={QRcode}
-            alt={`${QRcode} icon`}
-            width={60}
-            height={60}
-            priority
-          />
-          <p className="text-[#1F2937] font-bold text-sm mt-2">Scan me</p>
-          <p className="text-[#6B7280] font-bold text-[8px]">
-            Use your phone to scan the QR code and download the CV
-          </p>
+        <div className="flex flex-row md:absolute md:mt-0 mt-10 bottom-0 left-25 mb-10 mr-10">
+          <div
+            className={` p-2 w-24 ${glassStyle} rounded-md flex flex-col items-center text-center`}
+          >
+            {content.contact.cv.qr && (
+              <div className="mt-3 sm:mt-0">
+                <QRCodeCanvas
+                  value={`${baseUrl}${content.contact.cv.link}`}
+                  size={80}
+                  bgColor="#ffffff"
+                  fgColor="#000000"
+                  includeMargin={true}
+                />
+              </div>
+            )}
+            <p className="text-[#1F2937] font-bold text-sm mt-2">{"Scan me"}</p>
+            <p className="text-[#6B7280] font-bold text-[8px]">
+              {"Use your phone to scan the QR code or"}{" "}
+              <span className="text-black">
+                <a
+                  href={content.contact.cv.link}
+                  download="Malith_Gihan_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold transition-colors duration-300 hover:text-[#3B82F6]"
+                >
+                  {"Download the CV"}
+                </a>
+              </span>
+            </p>
+          </div>
+
+          {/* Display logos of design tools */}
+          <div className="flex items-baseline-last justify-start gap-3 sm:gap-4 md:gap-5 ml-3 sm:ml-5">
+            <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+              {logos.map((logo, index) => (
+                <div key={index} className="flex items-center">
+                  <div className="relative w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-7 lg:h-7">
+                    <Image
+                      src={logo.src}
+                      alt={logo.alt}
+                      fill
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Personal logo + text */}
+            <div className="flex flex-col items-center justify-center ml-2 sm:ml-3">
+              <div className="relative w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-7 lg:h-7">
+                <Image
+                  src={MyLogo}
+                  alt="My Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <p className="text-black font-bold text-[8px] sm:text-[9px] md:text-[10px] lg:text-[11px] text-center">
+                MI Graphic Design
+              </p>
+            </div>
+          </div>
+
+          {/* End of Display logos of design tools */}
         </div>
       </div>
 
@@ -142,8 +211,8 @@ export default function Home() {
         <div className="flex flex-col justify-between items-center">
           <div className="flex flex-col items-center">
             <button
-              onClick={() => setActiveComponent("chatbot")}
-              className="relative"
+              onClick={() => setActiveComponent("vision")}
+              className="cursor-pointer relative"
             >
               <div
                 className={`w-15 h-15 md:w-40 md:h-40 rounded-full bg-gradient-to-tr from-[#06B6D4]/30 via-[#06B6D4]/20 to-[#06B6D4]/5
@@ -189,7 +258,7 @@ export default function Home() {
           <div className="flex flex-col items-center mb-10">
             <button
               onClick={() => setActiveComponent("contact")}
-              className="relative"
+              className="cursor-pointer relative"
             >
               <div
                 className={`w-20 h-20 md:w-25 md:h-25 rounded-full bg-gradient-to-tr from-[#06B6D4]/30 via-[#06B6D4]/20 to-[#06B6D4]/5 backdrop-blur-md shadow-lg border border-white/30 ml-5 hover:scale-105 transition-transform duration-1000 hover:-rotate-4 rotate-continuous`}
@@ -236,6 +305,7 @@ export default function Home() {
             <button onClick={() => setActiveComponent("profile")}>
               <div
                 className={`
+                  cursor-pointer
     absolute 
     -bottom-60 right-25
     w-60 h-60 
@@ -250,12 +320,13 @@ export default function Home() {
             {activeComponent === "profile" && <Profile />}
             {activeComponent === "contact" && <Contact />}
             {activeComponent === "chatbot" && <ChatBot />}
+            {activeComponent === "vision" && <Vision />}
           </div>
 
           <div className="flex justify-end my-8 relative z-10">
             <button
               onClick={() => setActiveComponent("chatbot")}
-              className="relative group hover:scale-105 transition-transform duration-900"
+              className="cursor-pointer relative group hover:scale-105 transition-transform duration-900"
             >
               <div className="relative w-12 h-16 md:w-16 md:h-12 lg:w-20 lg:h-20 smooth-float hover-stop">
                 <Image
