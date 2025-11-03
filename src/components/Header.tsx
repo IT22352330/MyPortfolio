@@ -1,13 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Sparkles, CircleArrowLeft } from "lucide-react";
-import { content } from "@/public/content";
+import {
+  X,
+  Sparkles,
+  CircleArrowLeft,
+  Home,
+  User,
+  Briefcase,
+} from "lucide-react";
+
+const content = {
+  links: [
+    { href: "#home", label: "Home", icon: Home },
+    { href: "#about", label: "About", icon: User },
+    { href: "#projects", label: "Projects", icon: Briefcase },
+  ],
+};
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(true);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
 
   useEffect(() => {
     setMounted(true);
@@ -24,6 +39,26 @@ export default function Header() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    const sections = document.querySelectorAll("section[id]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      sections.forEach((sec) => observer.unobserve(sec));
+    };
+  }, []);
+
   return (
     <>
       <header
@@ -31,7 +66,7 @@ export default function Header() {
         className={`fixed top-5 md:top-10 z-[60]
           w-[18%] md:w-auto
           border border-white/20 rounded-full
-          py-6 md:py-3 px-6
+          py-6 md:p-1 md:pr-6
           transform transition-all duration-700 ease-in-out
           backdrop-blur-md bg-white/10
           shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
@@ -46,58 +81,59 @@ export default function Header() {
           ${mounted ? "animate-slideInFromRight" : ""}
         `}
       >
-        <nav className="relative z-10 max-w-5xl mx-auto flex flex-col md:flex-row md:justify-center md:items-center md:space-x-8 space-y-5 md:space-y-0">
+        <nav className="relative z-10 max-w-5xl mx-auto flex flex-col md:flex-row md:justify-center md:items-center md:space-x-6 space-y-5 md:space-y-0">
           {content.links.map((link, index) => {
             const IconComponent = link.icon;
+            const isActive = activeSection === link.href;
             return (
               <div
                 key={link.href}
-                className="relative"
+                className="relative group md:px-4 md:py-2 md:rounded-full overflow-hidden"
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
+                <div
+                  className={`hidden md:block absolute inset-0 bg-black rounded-full transition-all duration-300 ${
+                    isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                  }`}
+                />
+
+                <div
+                  className={`hidden md:block absolute inset-0 bg-black/30 rounded-full transition-transform duration-300 ease-out origin-center ${
+                    isActive
+                      ? "scale-0"
+                      : "scale-0 group-hover:scale-100"
+                  }`}
+                />
+
                 <a
                   href={link.href}
                   className={`flex items-center justify-center md:justify-start
-                    text-[#1F2937] font-semibold 
-                    transition-all duration-500 
-                    hover:scale-110
+                    font-semibold 
+                    transition-colors duration-300
                     relative z-10
-                    group
                     ${mounted ? "animate-fadeInUp" : "opacity-0"}
+                    ${
+                      isActive
+                        ? "text-white"
+                        : "text-[#1F2937] group-hover:text-white"
+                    }
                   `}
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  {/* <div
-                    className={`absolute inset-0 rounded-full blur-xl transition-all duration-500 -z-10
-                      ${
-                        hoveredIndex === index
-                          ? "bg-cyan-400/40 scale-150"
-                          : "bg-transparent scale-100"
-                      }
-                    `}
-                  /> */}
-
                   {IconComponent && (
-                    <span className="mr-0 md:mr-2">
+                    <span className={`mr-0 md:mr-2 transition-colors duration-300 ${
+                      isActive ? "text-white" : "group-hover:text-white"
+                    }`}>
                       <IconComponent size={20} />
                     </span>
                   )}
 
-                  <span className="md:block hidden relative overflow-hidden">
-                    <span className="inline-block">
-                      {link.label}
-                    </span>
-                    <span className="absolute left-0 top-0 inline-block transition-all duration-500">
-                      {link.label}
-                    </span>
-                  </span>
-
-                  {/* <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500 group-hover:w-full rounded-full" /> */}
+                  <span className="hidden md:block">{link.label}</span>
                 </a>
 
                 <div
-                  className={`absolute -bottom-10 left-1/2 -translate-x-1/2 
+                  className={`md:hidden absolute -bottom-10 left-1/2 -translate-x-1/2 
                     px-3 py-1.5 rounded-lg
                     bg-white/90 backdrop-blur-sm
                     text-xs font-semibold text-[#1F2937]
@@ -118,7 +154,7 @@ export default function Header() {
             );
           })}
 
-          <div className="relative group">
+          <div className="relative group flex justify-center md:justify-start">
             <button className="flex items-center justify-center relative">
               <div className="absolute inset-0 rounded-full blur-xl bg-yellow-400/0 group-hover:bg-yellow-400/40 transition-all duration-500 scale-100 group-hover:scale-150" />
               <Sparkles
