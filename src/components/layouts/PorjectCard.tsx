@@ -58,35 +58,42 @@ export function ProjectCard({
         .card-back {
           transform: rotateY(180deg);
         }
+        
+        /* Enable touch scrolling on mobile */
+        .scroll-container {
+          -webkit-overflow-scrolling: touch;
+        }
       `}</style>
 
       <div ref={ref} className="project-card-wrapper flex-shrink-0">
         <div
-          className={`project-card relative w-80 h-[500px] md:w-[380px] md:h-[500px] lg:w-[350px] lg:h-[750px] cursor-pointer ${
+          className={`project-card relative w-80 h-[550px] md:w-[380px] md:h-[500px] lg:w-[350px] lg:h-[750px] cursor-pointer ${
             isFlipped ? "flipped" : ""
           }`}
           onClick={() => setIsFlipped(!isFlipped)}
         >
+          {/* Front of card */}
           <div
-            className="card-face absolute w-full h-full p-5 overflow-hidden"
+            className="card-face absolute w-full h-full"
             style={{ backgroundColor: bgColor }}
           >
-            <div className="h-full flex flex-col text-white">
-              <h2 className="text-sm font-semibold opacity-80 mb-6">
+            <div className="h-full flex flex-col text-white p-5">
+              <h2 className="text-sm font-semibold opacity-80 mb-3 md:mb-4 flex-shrink-0">
                 Project {projectNumber}
               </h2>
 
-              <div className="relative w-[100px] h-[180px] md:w-[200px] md:h-[200px] mb-6">
+              <div className="relative w-full max-w-[120px] h-[120px] md:max-w-[220px] md:h-[220px] mb-3 md:mb-6 mx-auto md:mx-0 flex-shrink-0">
                 <Image
                   src={image}
                   alt={title}
                   fill
-                  className="object-contain"
+                  className="object-contain drop-shadow-lg"
                   priority
+                  sizes="(max-width: 768px) 120px, 220px"
                 />
               </div>
 
-              <h2 className="text-[1.75rem] md:text-[2rem] lg:text-4xl font-bold mb-6 leading-tight">
+              <h2 className="text-lg md:text-2xl lg:text-3xl font-bold mb-3 md:mb-6 leading-tight flex-shrink-0">
                 <ScrambleText
                   trigger={inView}
                   scrambleSpeed={30}
@@ -96,51 +103,56 @@ export function ProjectCard({
                 </ScrambleText>
               </h2>
 
-              <div className="flex flex-col gap-4 mb-8">
-                <div className="flex flex-col gap-1 text-sm lg:text-md">
-                  <span className="font-semibold opacity-80">
-                    <ScrambleText
-                      trigger={inView}
-                      scrambleSpeed={30}
-                      revealDelay={200}
-                    >
-                      Role:
-                    </ScrambleText>
-                  </span>
-                  <span className="opacity-90 leading-relaxed">
-                    <ScrambleText
-                      trigger={inView}
-                      scrambleSpeed={30}
-                      revealDelay={200}
-                    >
-                      {role}
-                    </ScrambleText>
-                  </span>
-                </div>
+              {/* Scrollable container */}
+              <div className="flex-1 min-h-0 mb-3 md:mb-6">
+                <div className="h-full overflow-y-auto overflow-x-hidden scroll-container custom-scrollbar pr-2">
+                  <div className="flex flex-col gap-3 md:gap-4 pb-2">
+                    <div className="flex flex-col gap-1 text-xs lg:text-base">
+                      <span className="font-semibold opacity-80">
+                        <ScrambleText
+                          trigger={inView}
+                          scrambleSpeed={30}
+                          revealDelay={200}
+                        >
+                          Role:
+                        </ScrambleText>
+                      </span>
+                      <span className="opacity-90 leading-relaxed">
+                        <ScrambleText
+                          trigger={inView}
+                          scrambleSpeed={30}
+                          revealDelay={200}
+                        >
+                          {role}
+                        </ScrambleText>
+                      </span>
+                    </div>
 
-                <div className="flex flex-col gap-1 text-sm lg:text-md">
-                  <span className="font-semibold opacity-80">
-                    <ScrambleText
-                      trigger={inView}
-                      scrambleSpeed={30}
-                      revealDelay={200}
-                    >
-                      Problem:
-                    </ScrambleText>
-                  </span>
-                  <span className="opacity-90 leading-relaxed">
-                    <ScrambleText
-                      trigger={inView}
-                      scrambleSpeed={30}
-                      revealDelay={200}
-                    >
-                      {problem}
-                    </ScrambleText>
-                  </span>
+                    <div className="flex flex-col gap-1 text-xs lg:text-base">
+                      <span className="font-semibold opacity-80">
+                        <ScrambleText
+                          trigger={inView}
+                          scrambleSpeed={30}
+                          revealDelay={200}
+                        >
+                          Problem:
+                        </ScrambleText>
+                      </span>
+                      <span className="opacity-90 leading-relaxed">
+                        <ScrambleText
+                          trigger={inView}
+                          scrambleSpeed={30}
+                          revealDelay={200}
+                        >
+                          {problem}
+                        </ScrambleText>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 mt-auto text-sm opacity-80">
+              <div className="flex items-center gap-2 text-xs md:text-sm opacity-80 flex-shrink-0">
                 <span>
                   <ScrambleText
                     trigger={inView}
@@ -173,14 +185,18 @@ export function ProjectCard({
             style={{ backgroundColor: bgColor }}
           >
             <div className="h-full flex flex-col text-white">
-              <div className="text-sm font-semibold opacity-80 mb-6">
+              <div className="text-sm font-semibold opacity-80 mb-4 md:mb-6">
                 Project {projectNumber}
               </div>
 
-              <h2 className="text-2xl font-bold mb-6">{title}</h2>
+              <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6">
+                {title}
+              </h2>
 
-              <div className="mb-6">
-                <h3 className="text-base mb-3 font-semibold">Technologies</h3>
+              <div className="mb-4 md:mb-6">
+                <h3 className="text-sm md:text-base mb-2 md:mb-3 font-semibold">
+                  Technologies
+                </h3>
                 <div className="flex flex-wrap gap-2">
                   {technologies.map((tech, index) => (
                     <span
@@ -193,14 +209,16 @@ export function ProjectCard({
                 </div>
               </div>
 
-              <div className="mb-6">
-                <h3 className="text-base mb-3 font-semibold">
+              <div className="mb-4 md:mb-6 flex-1 min-h-0">
+                <h3 className="text-sm md:text-base mb-2 md:mb-3 font-semibold">
                   More Information
                 </h3>
-                <div className="max-h-40 overflow-y-auto pr-2 custom-scrollbar pb-10">
-                  <div className="text-sm leading-relaxed whitespace-pre-line">
+                <div className="max-h-24 md:max-h-40 overflow-y-auto pr-2 scroll-container custom-scrollbar">
+                  <div className="text-xs md:text-sm leading-relaxed">
                     {moreDetails.split("\n").map((line, index) => (
-                      <p key={index}>{line}</p>
+                      <p key={index} className="mb-3">
+                        {line || "\u00A0"}{" "}
+                      </p>
                     ))}
                   </div>
                 </div>
@@ -210,12 +228,13 @@ export function ProjectCard({
                 href={link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-4 bg-white/10 rounded-lg text-white font-semibold transition-colors duration-300 hover:bg-white/20 mt-auto text-sm no-underline"
+                className="flex items-center gap-3 p-3 md:p-4 bg-white/10 rounded-lg text-white font-semibold transition-colors duration-300 hover:bg-white/20 mt-auto text-xs md:text-sm no-underline"
                 onClick={(e) => e.stopPropagation()}
               >
                 <svg
-                  width="20"
-                  height="20"
+                  width="18"
+                  height="18"
+                  className="md:w-5 md:h-5"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -223,8 +242,9 @@ export function ProjectCard({
                 </svg>
                 <span>View on GitHub</span>
                 <svg
-                  width="16"
-                  height="16"
+                  width="14"
+                  height="14"
+                  className="md:w-4 md:h-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -238,7 +258,7 @@ export function ProjectCard({
                 </svg>
               </Link>
 
-              <div className="mt-4 text-center text-xs opacity-60">
+              <div className="mt-2 md:mt-4 text-center text-xs opacity-60">
                 <span>Click to flip back</span>
               </div>
             </div>

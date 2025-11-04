@@ -107,7 +107,7 @@ export const content = {
     topic2: "Experience",
     topic3: "Education",
     topic4: "Skills",
-    bioDescription: `I’m Malith Gihan — a Software Engineering undergraduate, React Native and Full-Stack Developer passionate about crafting impactful digital solutions that shape the future. With hands-on experience in mobile and web application development, system design, and graphic design, I bring a blend of creativity and technical precision to every project.\n\nBeyond development, I’m continuously exploring new technologies and improving my skills in emerging fields like prompt engineering to stay ahead in the evolving tech landscape.`,
+    bioDescription: `I’m Malith Gihan — a Software Engineering undergraduate, React Native and Full-Stack Developer passionate about crafting impactful digital solutions that shape the future. With hands-on experience in mobile and web application development, system design, and graphic design, I bring a blend of creativity and technical precision to every project.\nBeyond development, I’m continuously exploring new technologies and improving my skills in emerging fields like prompt engineering to stay ahead in the evolving tech landscape.`,
     experience: [
       {
         title: "React Native Mobile App Developer",
@@ -195,7 +195,7 @@ export const content = {
           "RESTful APIs",
         ],
         moreDetails:
-          "This project implements a microservices architecture to enhance scalability and maintainability. \n\nEach service, such as user management, restaurant management, order processing, and delivery tracking, operates independently, allowing for seamless updates and deployments. \n\nThe system features real-time order tracking, secure payment processing, and an intuitive user interface for both customers and restaurant staff.",
+          "This project implements a microservices architecture to enhance scalability and maintainability. \nEach service, such as user management, restaurant management, order processing, and delivery tracking, operates independently, allowing for seamless updates and deployments. \nThe system features real-time order tracking, secure payment processing, and an intuitive user interface for both customers and restaurant staff.",
       },
       {
         id: 2,
@@ -214,7 +214,7 @@ export const content = {
           "Expo",
         ],
         moreDetails:
-          "This app utilizes machine learning models for accurate translations, featuring a user-friendly interface designed for seamless interactions. \n\nIt supports text, providing instant translations to enhance communication between Sinhala and English speakers.",
+          "This app utilizes machine learning models for accurate translations, featuring a user-friendly interface designed for seamless interactions. \nIt supports text, providing instant translations to enhance communication between Sinhala and English speakers.",
       },
       {
         id: 3,
@@ -233,7 +233,7 @@ export const content = {
           "Expo",
         ],
         moreDetails:
-          "CareConnect is designed to streamline healthcare management for patients. \n\nThe app allows users to easily book appointments with healthcare providers, view and manage their medical records, and receive timely reminders for medication and upcoming appointments. \n\nWith a focus on user experience, CareConnect aims to make healthcare more accessible and organized.",
+          "CareConnect is designed to streamline healthcare management for patients.\nThe app allows users to easily book appointments with healthcare providers, view and manage their medical records, and receive timely reminders for medication and upcoming appointments.\nWith a focus on user experience, CareConnect aims to make healthcare more accessible and organized.",
       },
       {
         id: 4,
@@ -252,7 +252,7 @@ export const content = {
           "RESTful APIs",
         ],
         moreDetails:
-          "The Vehicle Management System is designed to optimize fleet management for businesses. \n\nIt provides features for tracking vehicle bookings, managing maintenance schedules, and monitoring fuel consumption. \n\nWith a focus on efficiency and reliability, this system aims to reduce operational costs and improve overall fleet performance.",
+          "The Vehicle Management System is designed to optimize fleet management for businesses.\nIt provides features for tracking vehicle bookings, managing maintenance schedules, and monitoring fuel consumption.\nWith a focus on efficiency and reliability, this system aims to reduce operational costs and improve overall fleet performance.",
       },
       {
         id: 5,
@@ -289,7 +289,7 @@ export const content = {
           "Next.js (TS)",
         ],
         moreDetails:
-          "A microservice performance simulator built in Go, designed to model and analyze the performance of microservice architectures. \n\nIt helps identify potential bottlenecks and anti-patterns in microservice designs, allowing developers to optimize their systems before deployment. \n\nThe simulator provides insights into service interactions, latency, and resource utilization, enabling informed decision-making for architecture improvements.",
+          "A microservice performance simulator built in Go, designed to model and analyze the performance of microservice architectures.\nIt helps identify potential bottlenecks and anti-patterns in microservice designs, allowing developers to optimize their systems before deployment.\nThe simulator provides insights into service interactions, latency, and resource utilization, enabling informed decision-making for architecture improvements.",
       },
     ],
   },
