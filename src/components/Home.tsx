@@ -23,7 +23,7 @@ import InDesignLog from "../assets/lan_Icons/indesign.png";
 export default function Home() {
   const [activeComponent, setActiveComponent] = useState("profile");
   const { ref, inView } = useInView(0.3);
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ;
 
   const logos = [
     { src: PhotoshopLog, alt: "Photoshop Logo" },
