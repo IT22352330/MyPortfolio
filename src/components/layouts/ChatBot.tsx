@@ -169,32 +169,32 @@ export default function ChatBot() {
                       <p>
                         📧{" "}
                         <a
-                          href="mailto:malithgihan099@gmail.com"
+                          href={content.contact.links[0].href}
                           className="text-blue-600 underline hover:text-blue-800"
                         >
-                          malithgihan099@gmail.com
+                          {'malithgihan099@gmail.com'}
                         </a>
                       </p>
                       <p>
                         💼{" "}
                         <a
-                          href="https://www.linkedin.com/in/malithgihan"
+                          href={content.contact.links[1].href}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-blue-600 underline hover:text-blue-800"
                         >
-                          LinkedIn
+                          {'LinkedIn'}
                         </a>
                       </p>
                       <p>
                         💻{" "}
                         <a
-                          href="https://github.com/malithgihan"
+                          href={content.contact.links[2].href}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-blue-600 underline hover:text-blue-800"
                         >
-                          GitHub
+                          {'GitHub'}
                         </a>
                       </p>
                     </div>

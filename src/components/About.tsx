@@ -269,12 +269,13 @@ export default function About() {
                   {about.bioDescription}
                 </ScrambleText> */}
 
-                {about?.bioDescription
-                  ? about.bioDescription
-                      .split("\n")
-                      .map((line, index) => <p key={index}>{line}</p>)
-                  : null}
+                {about.bioDescription.split("\n").map((line, index) => (
+                  <p key={index} className="mb-3">
+                    {line || "\u00A0"}{" "}
+                  </p>
+                ))}
               </div>
+
               <div
                 className="border-[#1F2937] border-[1px] md:mt-6 mt-4"
                 style={{
