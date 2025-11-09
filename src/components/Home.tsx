@@ -43,48 +43,30 @@ export default function Home() {
     <section
       ref={ref}
       id="home"
-      className="max-w-full md:h-screen p-4 flex md:flex-row flex-col justify-center md:pt-20"
+      className="max-w-full md:h-screen p-4 flex md:flex-row flex-col justify-center md:pt-20 overflow-x-hidden"
     >
-      <div className=" flex flex-col items-start w-full md:w-1/2 z-10 mt-10">
+      <div className="flex flex-col items-start w-full md:w-auto md:max-w-[45%] lg:max-w-[50%] z-10 mt-10 md:ml-10">
         <div
           className={`
       absolute 
-      -left-30 -top-10 
-      w-[400px] h-[400px] 
-      md:-left-45 md:-top-20 
-      md:w-[500px] md:h-[500px] 
-      lg:w-[750px] lg:h-[750px] 
+      left-30 -top-10 
+      w-auto h-[400px] 
+      md:left-45 md:-top-20 
+      md:w-auto md:h-[500px] 
+      lg:w-auto lg:h-[750px] 
       rounded-full ${glassStyle}
       z-0 rotate-continuous-2
     `}
         >
-          {/* <svg viewBox="0 0 300 300">
-            <defs>
-              <path
-                id="circlePath2"
-                d="M 150, 150 m -120, 0 a 120,120 0 1,1 240,0 a 120,120 0 1,1 -240,0"
-              />
-            </defs>
-            <text
-              fill="#1F2937"
-              fontSize="5"
-              fontWeight="bold"
-              fontFamily="font-mono, monospace"
-            >
-              <textPath href="#circlePath2" startOffset="50%">
-                {content.home.styleText}
-              </textPath>
-            </text>
-          </svg> */}
         </div>
 
-        <div className="flex md:flex-row flex-col z-10">
-          <h2 className="md:text-8xl text-6xl font-bold text-[#1F2937] mr-4 Inherit">
+        <div className="flex md:flex-row flex-col z-10 flex-wrap">
+          <h2 className="md:text-7xl lg:text-8xl text-6xl font-bold text-[#1F2937] mr-4 Inherit">
             <ScrambleText trigger={inView} scrambleSpeed={30} revealDelay={200}>
               {content.home.title1}
             </ScrambleText>
           </h2>
-          <h2 className="md:text-8xl text-6xl font-bold bg-gradient-to-l from-cyan-400 to-[#6B7280] bg-clip-text text-transparent">
+          <h2 className="md:text-7xl lg:text-8xl text-6xl font-bold gradient-text">
             <ScrambleText
               trigger={inView}
               scrambleSpeed={30}
@@ -94,7 +76,7 @@ export default function Home() {
             </ScrambleText>
           </h2>
         </div>
-        <p className="text-[#1F2937] md:text-3xl text-2xl font-semibold mt-4 z-10">
+        <p className="text-[#1F2937] md:text-2xl lg:text-3xl text-2xl font-semibold mt-4 z-10">
           {content.home.subRole.map((role, i) => (
             <span key={i} className="block">
               <ScrambleText
@@ -122,7 +104,7 @@ export default function Home() {
             }}
             className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000"
           >
-            <span className="bg-gradient-to-l from-cyan-400 to-black bg-clip-text text-transparent">
+            <span className="gradient-text-bg-right bg-clip-text text-transparent">
               {content.home.button1}
             </span>
           </button>
@@ -130,13 +112,13 @@ export default function Home() {
             onClick={() => setActiveComponent("contact")}
             className="bg-gradient-to-tl from-gray-200/70 via-gray-200/50 to-white/10 backdrop-blur-md shadow-lg md:text-lg text-sm font-semibold md:px-8 md:py-2 px-4 py-1 rounded-full mt-4 hover:scale-105 transition-transform duration-1000 "
           >
-            <span className="bg-gradient-to-r from-cyan-400 to-black bg-clip-text text-transparent">
+            <span className="gradient-text bg-clip-text text-transparent">
               {content.home.button2}
             </span>
           </button>
         </div>
 
-        <div className="flex flex-row md:absolute md:mt-0 mt-10 bottom-0 left-25 mb-10 mr-10">
+        <div className="flex flex-row md:absolute md:mt-0 mt-10 bottom-0 left-15 mb-10 mr-10">
           <div
             className={` p-2 w-24 ${glassStyle} rounded-md flex flex-col items-center text-center`}
           >
@@ -207,7 +189,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="flex flex-row md:mt-20 mt-5 mr-20">
+      <div className="flex flex-row md:mt-20 mt-5 mr-20 md:ml-auto">
         <div className="flex flex-col justify-between items-center">
           <div className="flex flex-col items-center">
             <button
@@ -353,6 +335,22 @@ export default function Home() {
       </div>
 
       <style jsx>{`
+        .gradient-text {
+          background: linear-gradient(to left, #06B6D4, #6B7280);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+        }
+
+        .gradient-text-bg-right {
+          background: linear-gradient(to right, #06B6D4, #6B7280);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+        }
+        
         @keyframes bounce {
           0%,
           20%,
